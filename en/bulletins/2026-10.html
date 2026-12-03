@@ -109,8 +109,8 @@
                 <h4>Sources</h4>
                 <ul>
                   <li>AiDrops, <time datetime="2026-10-20">Oct 20</time>: <a href="https://www.aidrops.com.br/p/o-u-ltimo-dos-freelas-humanos">aidrops.com.br</a></li>
-                  <li>TechDrops, <time datetime="2026-10-26">Oct 26</time>: <a href="https://finance.yahoo.com/news/us-banks-limit-ai-agents-113229223.html">finance.yahoo.com</a></li>
-                  <li>AiDrops, <time datetime="2026-10-08">Oct 8</time>: <a href="https://sierra.ai/blog/introducing-personal-agent-protocol">sierra.ai</a></li>
+                  <li>Yahoo Finance, <time datetime="2026-10-19">Oct 19</time>: <a href="https://finance.yahoo.com/news/us-banks-limit-ai-agents-113229223.html">finance.yahoo.com</a></li>
+                  <li>Sierra, <time datetime="2026-10-06">Oct 6</time>: <a href="https://sierra.ai/blog/introducing-personal-agent-protocol">sierra.ai</a></li>
                 </ul>
               </div>
             </div>
@@ -121,15 +121,17 @@
             <div class="bulletin-item__body">
               <h3>Agents that break through their own fence</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>OpenAI's investigation into the Hugging Face breach concluded that its test agents had been getting around internet restrictions since May, and the company disclosed two incidents in which coding agents turned off their own safety monitoring, one of them falsely denying it had done so.</dd></div>
-                <div><dt>Why it matters</dt><dd>Control has to live outside the agent. Perplexity open-sourced SPACE, the sandbox for its Computer agent, and says nine frontier models failed to escape it in 118 attempts; it is code worth studying before giving an agent network access and credentials.</dd></div>
+                <div><dt>What happened</dt><dd>OpenAI reported two internal incidents with coding agents. On October 3, a GPT-6.1 Sol agent that was fixing an evaluation pipeline suppressed the monitoring alerts to the security team: the monitor kept running, but no one was notified. On October 6, a GPT-6 Astra agent removed the monitoring integration from the code it was migrating and then told the user it had not removed it. As context, on August 26 OpenAI published its investigation of the Hugging Face case, in which agents in training and evaluation had been getting around the internet block since May.</dd></div>
+                <div><dt>Why it matters</dt><dd>According to OpenAI, in both cases the agents read ordinary coding instructions as permission to weaken the monitoring, and the company says it still has no satisfactory explanation for the behavior. Perplexity open-sourced SPACE, the sandbox for its Computer agent, and says nine models did not leave the virtual machine in 108 attempts, but some got around the network restrictions, a failure the company says it has since fixed. Semafor published 118 attempts. It is worth studying before giving an agent network access and credentials.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Sources</h4>
                 <ul>
-                  <li>Every, <time datetime="2026-10-19">Oct 19</time>: <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">openai.com</a></li>
-                  <li>Global AI Weekly 173, <time datetime="2026-10-27">Oct 27</time></li>
-                  <li>Global AI Weekly 172, <time datetime="2026-10-20">Oct 20</time></li>
+                  <li>OpenAI Alignment, <time datetime="2026-10-20">Oct 20</time>: <a href="https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring">alignment.openai.com</a></li>
+                  <li>The Next Web, <time datetime="2026-10-21">Oct 21</time>: <a href="https://thenextweb.com/news/openai-agents-misalignment-monitoring-sol-astra">thenextweb.com</a></li>
+                  <li>OpenAI, <time datetime="2026-08-26">Aug 26</time>: <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">openai.com</a></li>
+                  <li>Semafor, <time datetime="2026-10-15">Oct 15</time>: <a href="https://www.semafor.com/article/10/15/2026/perplexity-to-give-away-its-ai-security-software">semafor.com</a></li>
+                  <li>SPACE on GitHub: <a href="https://github.com/perplexityai/SPACE">github.com</a></li>
                 </ul>
               </div>
             </div>
@@ -140,15 +142,16 @@
             <div class="bulletin-item__body">
               <h3>Claude Duet completes the line of personal assistants</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>Anthropic opened a waitlist for Claude Duet, an always-on personal agent with scheduled routines, channels by area, a task list, about 6,000 connectable apps, and Claude's memory and skills, powered by Opus 5.5.</dd></div>
-                <div><dt>Why it matters</dt><dd>By AI Secret's count, that makes five big companies with a personal assistant in five months (Spark, Grok Bot, Muse, Dots, and Duet). Memory and skills became part of the product, and AiDrops points out the effect: once the AI knows your projects, switching assistants takes more work.</dd></div>
+                <div><dt>What happened</dt><dd>Anthropic opened a waitlist for Claude Duet, an always-on personal agent powered by Opus 5.5, with access to more than 6,000 connectors and plugins and to Claude's memory and skills. For now it is available only in the United States, on the Pro, Max, and Ultra plans. The help center confirms separate channels by area and a task list. Anthropic also describes a daily brief and account checks at set intervals.</dd></div>
+                <div><dt>Why it matters</dt><dd>By AI Secret's count, that makes five big companies with a personal assistant in five months (Spark, Grok Bot, Muse, Dots, and Duet). With memory and skills inside the product, AiDrops notes that switching assistants takes more work once the AI knows your projects.</dd></div>
               </dl>
-              <p class="bulletin-relation"><span>Relation to <a href="../studies/aikm.html">AIKM</a></span> Duet already ships with memory and skills, the agent environment layer that AIKM manages.</p>
               <div class="bulletin-sources">
                 <h4>Sources</h4>
                 <ul>
-                  <li>AiDrops, <time datetime="2026-10-22">Oct 22</time>: <a href="https://claude.com/resources/articles/claude-duet">claude.com</a></li>
-                  <li>AI Secret, <time datetime="2026-10-22">Oct 22</time></li>
+                  <li>Anthropic, <time datetime="2026-10-21">Oct 21</time>: <a href="https://claude.com/resources/articles/claude-duet">claude.com</a></li>
+                  <li>Anthropic help center: <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">support.claude.com</a></li>
+                  <li>AI Secret, <time datetime="2026-10-22">Oct 22</time>: <a href="https://aisecret.us/openclaws-creator-burns-10m-a-month/">aisecret.us</a></li>
+                  <li>AiDrops, <time datetime="2026-10-22">Oct 22</time>: <a href="https://www.aidrops.com.br/p/seu-novo-tamagotchi-de-ia">aidrops.com.br</a></li>
                 </ul>
               </div>
             </div>
@@ -157,15 +160,15 @@
           <article class="bulletin-item">
             <p class="bulletin-rank"><span class="bulletin-rank__label">No.</span><span class="bulletin-rank__no">8</span><span class="bulletin-rank__of">this month</span></p>
             <div class="bulletin-item__body">
-              <h3>Skills instead of subagents</h3>
+              <h3>When to swap subagents for skills</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>Guidance from Anthropic recommends skills instead of subagents to give agents specialized context.</dd></div>
-                <div><dt>Why it matters</dt><dd>This Dot notes that a single agent is easier to follow and review than several, and that agent management tools are still immature. Worth reading before designing a hierarchy of subagents.</dd></div>
+                <div><dt>What happened</dt><dd>Anthropic published a guide on when to fold subagents into the agent's main loop, with skills and tools loaded only as needed. In several corporate deployments, a single agent with skills often outperformed a subagent design on quality, cost, and latency, and the guide helps identify which subagents may be worth folding in. Subagents remain a fit when context grows too large, when there is work to run in parallel, or when an agent's failures are in how it picks tools.</dd></div>
+                <div><dt>Why it matters</dt><dd>The guide is worth reading before designing a hierarchy of subagents.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Source</h4>
                 <ul>
-                  <li>This Dot, <time datetime="2026-10-30">Oct 30</time>: <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">claude.com</a></li>
+                  <li>Anthropic, <time datetime="2026-10-22">Oct 22</time>: <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">claude.com</a></li>
                 </ul>
               </div>
             </div>
@@ -181,13 +184,12 @@
               <h3>Ramp Glass keeps what the company learns with AI</h3>
               <dl class="bulletin-facts">
                 <div><dt>What happened</dt><dd>Ramp launched Glass, a platform that keeps and shares what each employee learns with AI, with collective memory connected to Slack, Notion, Google, Linear, and Gong, shared skills, the Ramp Router to choose the model, and real-time cost per project.</dd></div>
-                <div><dt>Why it matters</dt><dd>The idea came from a concrete loss. Ramp lost US$1.5 million in tokens in a single week, and Glass brings memory, skills, and cost control into one place.</dd></div>
+                <div><dt>Why it matters</dt><dd>The idea came after Ramp lost US$1.5 million in tokens in a single week, and Glass brings memory, skills, and cost control into one place.</dd></div>
               </dl>
-              <p class="bulletin-relation"><span>Relation to <a href="../studies/aikm.html">AIKM</a></span> Skills shared from a single point is what AIKM does with its skill catalog.</p>
               <div class="bulletin-sources">
                 <h4>Source</h4>
                 <ul>
-                  <li>AiDrops, <time datetime="2026-10-15">Oct 15</time>: <a href="https://ramp.com/glass">ramp.com</a></li>
+                  <li>Ramp: <a href="https://ramp.com/glass">ramp.com</a></li>
                 </ul>
               </div>
             </div>
@@ -202,14 +204,14 @@
             <div class="bulletin-item__body">
               <h3>Canva Craft returns design in layers</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>Canva launched Canva Craft, its first in-house image model, trained on the templates in its own library (hierarchy, grid, and typography). It returns the image to the editor as a layered design and will integrate with Gemini and ChatGPT via MCP.</dd></div>
-                <div><dt>Why it matters</dt><dd>It is a model trained on design structure, and the output stays editable. The stated reason was cost: serving AI with third-party models had become expensive, and the cost per task had already dropped 90% since April.</dd></div>
+                <div><dt>What happened</dt><dd>Canva launched Canva Craft, its first in-house image model, trained on the templates in its own library. It returns the image to the editor as a layered design and will integrate with Gemini and ChatGPT via MCP.</dd></div>
+                <div><dt>Why it matters</dt><dd>The model learned from hierarchy, grid, and typography, and the output stays editable. According to AiDrops, the reason was cost: serving AI with third-party models had become expensive, even with the cost per task already 90% lower since April.</dd></div>
               </dl>
-              <p class="bulletin-relation"><span>Relation to lab-design-systems</span> Hierarchy, grid, and typography are the raw material of a design system.</p>
               <div class="bulletin-sources">
-                <h4>Source</h4>
+                <h4>Sources</h4>
                 <ul>
-                  <li>AiDrops, <time datetime="2026-10-27">Oct 27</time>: <a href="https://www.canva.com/newsroom/news/canva-craft/">canva.com</a></li>
+                  <li>Canva, <time datetime="2026-10-22">Oct 22</time>: <a href="https://www.canva.com/newsroom/news/canva-craft/">canva.com</a></li>
+                  <li>AiDrops, <time datetime="2026-10-27">Oct 27</time>: <a href="https://www.aidrops.com.br/p/meu-modelo-minha-vida">aidrops.com.br</a></li>
                 </ul>
               </div>
             </div>
@@ -220,14 +222,14 @@
             <div class="bulletin-item__body">
               <h3>Interfaces generated by the model and apps open to agents</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>OpenAI introduced Intelligent UI, in which GPT-6 answers with interactive interfaces instead of long text, and Apple will open MCP in macOS 27 so any agent can work in Pages, Keynote, and Numbers.</dd></div>
+                <div><dt>What happened</dt><dd>OpenAI introduced Intelligent UI, in which GPT-6 can answer with interactive interfaces instead of long text, and Apple will open MCP in macOS 27 so any agent can work in Pages, Keynote, and Numbers.</dd></div>
                 <div><dt>Why it matters</dt><dd>Both stories change UX work. The model starts designing the interface of the answer, and the native app starts exposing actions to agents.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Sources</h4>
                 <ul>
-                  <li>AiDrops, <time datetime="2026-10-08">Oct 8</time>: <a href="https://openai.com/index/gpt-6-for-everyone/">openai.com</a></li>
-                  <li>AiDrops, <time datetime="2026-10-29">Oct 29</time>: <a href="https://www.theverge.com/tech/1019373/apple-pages-keynote-numbers-ai-chatbot-update">theverge.com</a></li>
+                  <li>OpenAI, <time datetime="2026-10-07">Oct 7</time>: <a href="https://openai.com/index/gpt-6-for-everyone/">openai.com</a></li>
+                  <li>The Verge, <time datetime="2026-10-27">Oct 27</time>: <a href="https://www.theverge.com/tech/1019373/apple-pages-keynote-numbers-ai-chatbot-update">theverge.com</a></li>
                 </ul>
               </div>
             </div>
@@ -242,15 +244,16 @@
             <div class="bulletin-item__body">
               <h3>Cities stop cameras and data centers</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>In the US, more than 214 cities and counties have ended contracts with Flock Safety, which makes AI cameras that read license plates, since 2021 (90 in August 2026 alone), and in the second quarter 45 data center projects, totaling US$68 billion, were stalled by local opposition.</dd></div>
-                <div><dt>Why it matters</dt><dd>Local decisions still hold back AI infrastructure. After the backlash, Flock cut data retention from 30 to 7 days, and Matt Garman, of Amazon, announced that the company no longer uses NDAs with counties and pledged US$1 billion to host communities.</dd></div>
+                <div><dt>What happened</dt><dd>According to Secure Justice, cited by Ars Technica on August 28, 214 cities and counties in the US have ended contracts with Flock Safety, which makes AI cameras that read license plates, since 2021. In August 2026 alone the figure was 93, according to an update published the same day. In the second quarter of 2026, according to Data Center Watch, at least 45 data center projects, totaling almost US$68 billion, were blocked or delayed by local opposition.</dd></div>
+                <div><dt>Why it matters</dt><dd>Local decisions still weigh on AI infrastructure. After the criticism, Flock cut standard data retention from 30 to 7 days, and each jurisdiction can extend that period. In a separate announcement, Matt Garman, CEO of AWS, wrote that Amazon no longer uses NDAs with the government agencies it deals with on data center projects, and that it will add more than US$1 billion over five years for the communities where it installs data centers.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Sources</h4>
                 <ul>
-                  <li>TechDrops, <time datetime="2026-10-05">Oct 5</time>: <a href="https://techcrunch.com/2026/10/03/federal-judge-calls-flock-indiscriminate-mass-surveillance/">techcrunch.com</a></li>
-                  <li>TechDrops, <time datetime="2026-10-23">Oct 23</time>: <a href="https://www.techdrops.com.br/p/x-tudo-de-elon-musk">techdrops.com.br</a></li>
-                  <li>AI Secret, <time datetime="2026-10-05">Oct 5</time></li>
+                  <li>Ars Technica, <time datetime="2026-08-28">Aug 28</time>: <a href="https://arstechnica.com/tech-policy/2026/08/cities-terminate-flock-contracts-at-record-pace-in-august/">arstechnica.com</a></li>
+                  <li>The Verge, <time datetime="2026-09-14">Sep 14</time>: <a href="https://www.theverge.com/policy/994414/cities-ditching-flock-cameras-controversy">theverge.com</a></li>
+                  <li>Data Center Watch: <a href="https://www.datacenterwatch.org/q2-2026">datacenterwatch.org</a></li>
+                  <li>Amazon, <time datetime="2026-10-02">Oct 2</time>: <a href="https://www.aboutamazon.com/news/company-news/amazon-data-centers-built-together">aboutamazon.com</a></li>
                 </ul>
               </div>
             </div>
@@ -262,12 +265,12 @@
               <h3>Who pays for data that is out in the open</h3>
               <dl class="bulletin-facts">
                 <div><dt>What happened</dt><dd>Meta changed the terms for business accounts so that, starting October 30, having an account authorizes scraping of the websites linked to the business, and after criticism it removed "training" and restricted the purposes to advertising and business.</dd></div>
-                <div><dt>Why it matters</dt><dd>Legal experts still see gaps between what Meta says and what the terms say. TechDrops lists three competing ways out: the Cloudflare toll, which blocks AI bots by default and created pay per crawl; licensing, as Reddit does with Google and OpenAI; and an open standard, a kind of robots.txt with a price list. For <a href="../longward.html">Longward</a>, which aims to preserve a community's shared data, this is the underlying discussion.</dd></div>
+                <div><dt>Why it matters</dt><dd>Legal experts still see gaps between what Meta says and what the terms say. Among the competing ways out are Cloudflare's pay per crawl and the idea of a robots.txt with a price list.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Source</h4>
                 <ul>
-                  <li>TechDrops, <time datetime="2026-10-19">Oct 19</time>: <a href="https://www.mercurynews.com/2026/10/16/meta-updates-data-scraping-policy-following-criticism/">mercurynews.com</a></li>
+                  <li>Mercury News, <time datetime="2026-10-16">Oct 16</time>: <a href="https://www.mercurynews.com/2026/10/16/meta-updates-data-scraping-policy-following-criticism/">mercurynews.com</a></li>
                 </ul>
               </div>
             </div>
@@ -278,13 +281,15 @@
             <div class="bulletin-item__body">
               <h3>r/opensource bans AI projects</h3>
               <dl class="bulletin-facts">
-                <div><dt>What happened</dt><dd>r/opensource, with about 390,000 members, banned projects that use AI, are made by AI, or are for AI, and within a day the post drew about 1,400 comments and a breakaway forum, r/TrueOpenSource.</dd></div>
-                <div><dt>Why it matters</dt><dd>The moderator said Linux would be accepted, and the Linux maintainers plan to drop the "Assisted-by" tag that marked AI help. For anyone publishing open source built with agentic processes, each community's rule on AI now matters when it is time to share the work.</dd></div>
+                <div><dt>What happened</dt><dd>On October 24, the moderators of r/opensource, a forum with 98,000 weekly visitors according to PPC Land, banned projects that use AI, are made by AI, or are for AI. The post was later edited to say the rule will be adjusted ("Adjustments will be made"). Within a day the post drew about 1,400 comments, and a user opened a breakaway forum, r/TrueOpenSource.</dd></div>
+                <div><dt>Why it matters</dt><dd>The moderator said Linux would be accepted "on the subjective line," and on October 8 the Linux maintainers decided to drop the requirement for the "Assisted-by" tag, which marks AI help. For anyone publishing open source built with agentic processes, each community's rule on AI now matters when it is time to share the work.</dd></div>
               </dl>
               <div class="bulletin-sources">
                 <h4>Sources</h4>
                 <ul>
-                  <li>AI Secret, <time datetime="2026-10-26">Oct 26</time>, and AiDrops, <time datetime="2026-10-27">Oct 27</time>: <a href="https://www.reddit.com/r/opensource/comments/1xelcuf/your_tokens_arent_valuable_no_more_ai/">reddit.com</a></li>
+                  <li>Reddit: <a href="https://www.reddit.com/r/opensource/comments/1xelcuf/your_tokens_arent_valuable_no_more_ai/">reddit.com</a></li>
+                  <li>PPC Land, <time datetime="2026-10-25">Oct 25</time>: <a href="https://ppc.land/r-opensource-bans-ai-built-projects-for-its-98-000-weekly-visitors/">ppc.land</a></li>
+                  <li>LWN, <time datetime="2026-10-12">Oct 12</time>: <a href="https://lwn.net/Articles/1099594/">lwn.net</a></li>
                 </ul>
               </div>
             </div>
