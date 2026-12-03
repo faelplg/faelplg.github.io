@@ -130,8 +130,16 @@ Bulletins are a monthly series with their own section, not studies: they have no
    link text. Never publish internal paths, radar tags or review notes from the draft. A source
    without a public URL gets only the newsletter name and date.
 5. Add the edition as the first `.site-timeline__item` in `boletins/index.html` and
-   `en/bulletins/index.html`.
-6. Bulletins are not updated after publication, apart from typo fixes.
+   `en/bulletins/index.html`, with its `.site-timeline__org` line carrying the issue number and the
+   publication date (`nº 2 · publicado em <time datetime="2026-12-03">3 dez 2026</time>` /
+   `No. 2 · published <time datetime="2026-12-03">Dec 3, 2026</time>`).
+6. Every issue always shows its publication date, the date the issue goes live: in the page's
+   `.study-meta`, as a row after "Série" / "Series" and "Edição" / "Issue"
+   (`<div><dt>Publicado em</dt><dd><time datetime="2026-12-03">3 de dezembro de 2026</time></dd></div>` /
+   `<div><dt>Published</dt><dd><time datetime="2026-12-03">December 3, 2026</time></dd></div>`), and
+   in the index's `.site-timeline__org` line (step 5). It is not optional: an issue is not ready to
+   publish without it. Days have no leading zero.
+7. Bulletins are not updated after publication, apart from typo fixes.
 
 ## Design system
 
