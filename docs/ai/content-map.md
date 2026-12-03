@@ -59,7 +59,7 @@
   controls, Claude Duet, skills instead of subagents, Ramp Glass, Canva Craft, model-generated
   interfaces, cities stopping cameras and data centers, who pays for open data, and r/opensource
   banning AI projects. November 2026 (issue 2, `2026-11.html`, published
-  2026-12-03, no ranks): Vercel Board, OpenCode 2.4 automations, the Codex sandbox, Anthropic's
+  2026-12-03): Vercel Board, OpenCode 2.4 automations, the Codex sandbox, Anthropic's
   agent memory "dreaming", GitHub's guide to agent skills, Canva's open MCP and APIs, Vercel's UI SDK,
   Saltline, HTML-in-Canvas in the Claude desktop apps, Karpathy's USA Civ map, US local votes on data
   centers, and school districts weighing Google Search, closing with a note on the next edition.
