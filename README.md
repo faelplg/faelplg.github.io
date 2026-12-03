@@ -19,6 +19,7 @@ estudos/
 boletins/
   index.html                → pt-BR · monthly bulletins index
   2026-10.html              → pt-BR · bulletin for October 2026 (one YYYY-MM.html per month)
+  2026-11.html              → pt-BR · bulletin for November 2026
 en/
   index.html                → en · Home
   longward.html               → en · Longward
@@ -30,6 +31,7 @@ en/
   bulletins/
     index.html                → en · Monthly bulletins index
     2026-10.html              → en · Bulletin for October 2026
+    2026-11.html              → en · Bulletin for November 2026
 assets/
   site.css, hero.css          → exact copies from the fael-tech-design-system (components and heroes)
   canvas.js, hero.js, cards.js → exact copies from the fael-tech-design-system (animated stages for the heroes and the architecture cards)
