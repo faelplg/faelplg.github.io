@@ -52,14 +52,14 @@
 - **Index:** `boletins/index.html` / `en/bulletins/index.html`, the issues as a `.site-timeline`,
   newest first.
 - **Issue:** each issue (`YYYY-MM.html`) has an issue marker (number,
-  month and, when set, the publication date), an opening summary, the sections "Agentes de IA" / AI agents, "Segundo
+  month and the publication date, always shown), an opening summary, the sections "Agentes de IA" / AI agents, "Segundo
   cérebro" / Second brain, UX/UI, "Creative coding" (from November 2026) and "IA e ativismo cívico" / AI and civic activism, and per item the
   monthly rank (when the issue has one), what happened, why it matters, an optional relation to Fael's projects and the
-  sources. Issues link to the previous and next issue next to the link back to the index. October 2026 (issue 1): agents blocked by stores and banks, agents escaping their
+  sources. Issues link to the previous and next issue next to the link back to the index. October 2026 (issue 1, published 2026-11-11): agents blocked by stores and banks, agents escaping their
   controls, Claude Duet, skills instead of subagents, Ramp Glass, Canva Craft, model-generated
   interfaces, cities stopping cameras and data centers, who pays for open data, and r/opensource
-  banning AI projects. November 2026 (issue 2, `2026-11.html`, no
-  publication date or ranks): Vercel Board, OpenCode 2.4 automations, the Codex sandbox, Anthropic's
+  banning AI projects. November 2026 (issue 2, `2026-11.html`, published
+  2026-12-03, no ranks): Vercel Board, OpenCode 2.4 automations, the Codex sandbox, Anthropic's
   agent memory "dreaming", GitHub's guide to agent skills, Canva's open MCP and APIs, Vercel's UI SDK,
   Saltline, HTML-in-Canvas in the Claude desktop apps, Karpathy's USA Civ map, US local votes on data
   centers, and school districts weighing Google Search, closing with a note on the next edition.
