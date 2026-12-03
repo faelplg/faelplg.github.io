@@ -114,16 +114,24 @@ Bulletins are a monthly series with their own section, not studies: they have no
 1. Copy the latest bulletin in each language to the new `YYYY-MM.html` and update `<title>`,
    `meta description`, `og:*` (including `og:url`), `hreflang`, the language flag link, the crumbs
    and the `.study-meta` line (issue number, month, publication date).
-2. Keep the structure: opening summary, the "Nesta edição" / "In this issue" list, one
+2. Title every issue with the series pattern, whatever heading the draft uses: "IA e tecnologia em
+   <mês> de <ano>" in pt-BR, with the month in lowercase ("IA e tecnologia em novembro de 2026"),
+   and "AI and technology in <Month> <Year>" in English ("AI and technology in November 2026").
+   The same title goes in `<title>` and `og:title` with the ` - Fael Goulart` suffix, in the hero
+   `<h1>` with the trailing `<span class="tld">.</span>`, and as the link text of the issue's
+   `.site-timeline__role` in the index. The issue number never goes in the title: it stays in the
+   `.study-meta` line ("nº 2 · novembro de 2026" / "No. 2 · November 2026") and in the index's
+   `.site-timeline__org` line.
+3. Keep the structure: opening summary, the "Nesta edição" / "In this issue" list, one
    `.bulletin-section` per section and one `.bulletin-item` per item, with its monthly rank, "O que
    aconteceu" / "What happened", "Por que importa" / "Why it matters", an optional
    `.bulletin-relation` (linking to the project's study page when one exists) and the sources.
-3. Sources show the newsletter name and date, linking to the public URL with its domain as the
+4. Sources show the newsletter name and date, linking to the public URL with its domain as the
    link text. Never publish internal paths, radar tags or review notes from the draft. A source
    without a public URL gets only the newsletter name and date.
-4. Add the edition as the first `.site-timeline__item` in `boletins/index.html` and
+5. Add the edition as the first `.site-timeline__item` in `boletins/index.html` and
    `en/bulletins/index.html`.
-5. Bulletins are not updated after publication, apart from typo fixes.
+6. Bulletins are not updated after publication, apart from typo fixes.
 
 ## Design system
 

@@ -419,6 +419,7 @@
   text-decoration: none;
 }
 .study-back:hover { color: var(--ft-accent-hover); }
+.study-back + .study-back { margin-left: var(--ft-space-6); }
 
 
 /* Link de leitura: a seta anda um pouco no hover */
@@ -495,6 +496,7 @@
   padding: 0;
   list-style: none;
 }
+.bulletin-toc ol:last-child { margin-bottom: 0; }
 .bulletin-toc a { font-weight: 600; text-decoration: none; }
 .bulletin-toc a:hover { text-decoration: underline; }
 .bulletin-toc p {
@@ -514,6 +516,8 @@
   padding: var(--ft-space-8) 0;
 }
 .bulletin-item + .bulletin-item { border-top: 1px solid var(--ft-line); }
+/* item sem ranking: o texto ocupa a largura toda */
+.bulletin-item__body:first-child { grid-column: 1 / -1; }
 .bulletin-item .bulletin-rank {
   display: flex;
   flex-direction: column;
