@@ -63,7 +63,9 @@
   agent memory "dreaming", GitHub's guide to agent skills, Canva's open MCP and APIs, Vercel's UI SDK,
   Saltline, HTML-in-Canvas in the Claude desktop apps, Karpathy's USA Civ map, US local votes on data
   centers, and school districts weighing Google Search, closing with a note on the next edition.
-  Procedure for a new month in `AGENTS.md`.
+  Issue titles follow one pattern ("IA e tecnologia em novembro de 2026" / "AI and technology in
+  November 2026"), with the issue number only in the issue marker; the rule and the procedure for a
+  new month are in `AGENTS.md`.
 
 ## Longward - `longward.html` / `en/longward.html`
 
