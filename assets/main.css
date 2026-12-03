@@ -496,6 +496,7 @@
   padding: 0;
   list-style: none;
 }
+.bulletin-toc ol:last-child { margin-bottom: 0; }
 .bulletin-toc a { font-weight: 600; text-decoration: none; }
 .bulletin-toc a:hover { text-decoration: underline; }
 .bulletin-toc p {
