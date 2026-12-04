@@ -14,7 +14,9 @@ commit; a run of an older commit never counts, so a new push with no finished
 run yet cannot be measured. Once the pull request is merged it also reads the first successful push
 run on master created after the merge. The API is read through `gh api` when the
 GitHub CLI is installed, otherwise with GITHUB_TOKEN. The repository comes from
---repo, GITHUB_REPOSITORY or the origin remote.
+--repo, GITHUB_REPOSITORY or the origin remote. The workflow is found by its file
+path in that repository, so a fork or another clone is measured by its own
+numeric workflow id; a run of any other workflow is refused (exit 2).
 
 Exit codes: 0 every run read is successful and within its cap; 1 a run is over
 its cap or did not succeed; 2 there is nothing to measure yet (no pull request,
@@ -32,8 +34,8 @@ import urllib.parse
 import urllib.request
 
 WORKFLOW = "CI"
-# The CI workflow (.github/workflows/ci.yml); only its runs are measured
-WORKFLOW_ID = 374755327
+# Only runs of this workflow file are measured. Its numeric id differs between
+# repositories (374755327 in faelplg/faelplg.github.io), so it is looked up by path.
 WORKFLOW_PATH = ".github/workflows/ci.yml"
 MASTER = "master"
 CAPS = {"pull_request": 155, "push": 136}
@@ -52,11 +54,19 @@ def wall_clock(run):
     return (parse_time(run["updated_at"]) - parse_time(run["run_started_at"])).total_seconds()
 
 
-def require_ci(run):
+def ci_workflow(api):
+    """The workflow defined in WORKFLOW_PATH in the chosen repository."""
+    for workflow in api.get("actions/workflows", per_page=100)["workflows"]:
+        if workflow["path"] == WORKFLOW_PATH:
+            return workflow
+    raise Unmeasurable(f"no workflow {WORKFLOW_PATH} in {api.repo}")
+
+
+def require_ci(run, workflow):
     """Refuses a run of any other workflow: its duration says nothing about CI."""
-    if run.get("workflow_id") != WORKFLOW_ID:
+    if run.get("workflow_id") != workflow["id"]:
         raise Unmeasurable(f"run {run['id']} belongs to workflow {run.get('workflow_id')} "
-                           f"({run.get('path', '?')}), not {WORKFLOW} ({WORKFLOW_ID}, {WORKFLOW_PATH})")
+                           f"({run.get('path', '?')}), not {WORKFLOW} ({workflow['id']}, {WORKFLOW_PATH})")
     return run
 
 
@@ -121,8 +131,8 @@ class Api:
         except OSError as error:
             raise Unmeasurable(f"GET {url}: {error}") from error
 
-    def runs(self, **params):
-        return self.get(f"actions/workflows/{WORKFLOW_ID}/runs", per_page=100, **params)["workflow_runs"]
+    def runs(self, workflow_id, **params):
+        return self.get(f"actions/workflows/{workflow_id}/runs", per_page=100, **params)["workflow_runs"]
 
 
 def git(*args):
@@ -151,25 +161,26 @@ def find_pr(api, number, branch):
 
 def runs_to_check(api, args):
     """The runs that decide the exit code, with a heading line for each."""
+    workflow = ci_workflow(api)
     if args.run:
-        return [("run", require_ci(api.get(f"actions/runs/{args.run}")))]
+        return [("run", require_ci(api.get(f"actions/runs/{args.run}"), workflow))]
     branch = args.branch or git("rev-parse", "--abbrev-ref", "HEAD")
     if not args.pr and branch == MASTER:
         raise Unmeasurable("on master: pass --pr <number> of the merged pull request, or --run <id>")
     pr = find_pr(api, args.pr, branch)
     print(f"pull request #{pr['number']} ({pr['head']['ref']}), {'merged' if pr.get('merged_at') else pr['state']}")
     head = pr["head"]["sha"]
-    run = latest_pr_run(api.runs(event="pull_request", branch=pr["head"]["ref"]), head)
+    run = latest_pr_run(api.runs(workflow["id"], event="pull_request", branch=pr["head"]["ref"]), head)
     if not run:
         raise Unmeasurable(f"no completed {WORKFLOW} run for pull request #{pr['number']} "
                            f"at its head {head[:12]} yet")
-    found = [("pull request", require_ci(run))]
+    found = [("pull request", require_ci(run, workflow))]
     if pr.get("merged_at"):
-        master = first_master_run_after(api.runs(event="push", branch=MASTER), pr["merged_at"])
+        master = first_master_run_after(api.runs(workflow["id"], event="push", branch=MASTER), pr["merged_at"])
         if not master:
             print(f"  merged at {pr['merged_at']}: no successful {WORKFLOW} run on {MASTER} after the merge yet")
             raise Unmeasurable("master run not available yet")
-        found.append(("first master run after the merge", require_ci(master)))
+        found.append(("first master run after the merge", require_ci(master, workflow)))
     return found
 
 

@@ -12,29 +12,44 @@ ci = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ci)
 
 
+# Workflow ids of the upstream repository and of a fork with the same ci.yml
+UPSTREAM_CI = 374755327
+FORK_CI = 555000111
+PR_LINK = 440307672
+
+
 def run(id=1, event="pull_request", branch="feat/x", conclusion="success", status="completed",
         started="2026-12-03T21:00:00Z", updated="2026-12-03T21:00:35Z", created=None, sha="abc",
-        workflow_id=ci.WORKFLOW_ID):
+        workflow_id=UPSTREAM_CI, path=".github/workflows/ci.yml"):
     return {"id": id, "event": event, "head_branch": branch, "conclusion": conclusion, "status": status,
             "run_started_at": started, "updated_at": updated, "created_at": created or started,
-            "head_sha": sha, "workflow_id": workflow_id, "path": ".github/workflows/ci.yml",
+            "head_sha": sha, "workflow_id": workflow_id, "path": path,
             "html_url": f"https://github.com/o/r/actions/runs/{id}"}
 
 
 class FakeApi:
-    """Answers runs_to_check with fixed data, like Api without the network."""
-    def __init__(self, pr, pr_runs, master_runs=(), by_id=None):
+    """Answers runs_to_check with fixed data, like Api without the network.
+    `ci_id` is the numeric id of .github/workflows/ci.yml in this repository."""
+    def __init__(self, pr, pr_runs, master_runs=(), by_id=None, ci_id=UPSTREAM_CI, repo="o/r"):
         self.pr, self.pr_runs, self.master_runs = pr, list(pr_runs), list(master_runs)
         self.by_id = by_id or {}
+        self.repo = repo
+        self.workflows = [{"id": PR_LINK, "name": "pr-link", "path": ".github/workflows/pr-link.yml"}]
+        if ci_id is not None:
+            self.workflows.append({"id": ci_id, "name": "CI", "path": ".github/workflows/ci.yml"})
+        self.asked_runs_of = set()
 
     def get(self, path, **params):
+        if path == "actions/workflows":
+            return {"workflows": self.workflows}
         if path.startswith("actions/runs/"):
             return self.by_id[int(path.rsplit("/", 1)[1])]
         if path.startswith("pulls"):
             return self.pr if path.startswith("pulls/") else ([self.pr] if self.pr else [])
         raise AssertionError(path)
 
-    def runs(self, event, branch):
+    def runs(self, workflow_id, event, branch):
+        self.asked_runs_of.add(workflow_id)
         return self.pr_runs if event == "pull_request" else self.master_runs
 
 
@@ -95,7 +110,6 @@ class SelectionTest(unittest.TestCase):
 class NoRunYetTest(unittest.TestCase):
     def test_no_pull_request_is_unmeasurable(self):
         api = FakeApi(None, [])
-        api.repo = "o/r"
         with self.assertRaisesRegex(ci.Unmeasurable, "no pull request for branch feat/x yet"):
             ci.runs_to_check(api, Args(pr=None))
 
@@ -125,14 +139,51 @@ class NoRunYetTest(unittest.TestCase):
         self.assertEqual(found[0][1]["id"], 7)
 
     def test_run_id_of_another_workflow_is_rejected(self):
-        other = run(id=8, workflow_id=440307672)
-        other["path"] = ".github/workflows/pr-link.yml"
+        other = run(id=8, workflow_id=PR_LINK, path=".github/workflows/pr-link.yml")
         with self.assertRaisesRegex(ci.Unmeasurable, "belongs to workflow 440307672"):
             ci.runs_to_check(FakeApi(PR, [], by_id={8: other}), Args(run=8))
 
     def test_on_master_without_pr_is_unmeasurable(self):
         with self.assertRaisesRegex(ci.Unmeasurable, "on master"):
             ci.runs_to_check(FakeApi(PR, []), Args(pr=None, branch="master"))
+
+
+class OtherRepositoryTest(unittest.TestCase):
+    """The CI workflow is found by path, so a fork with its own workflow id works."""
+
+    def test_fork_run_id_of_ci_yml_is_accepted(self):
+        api = FakeApi(PR, [], by_id={7: run(id=7, workflow_id=FORK_CI)}, ci_id=FORK_CI, repo="someone/fork")
+        found = ci.runs_to_check(api, Args(run=7))
+        self.assertEqual(found[0][1]["id"], 7)
+        self.assertTrue(ci.verdict(found[0][1])[0])
+
+    def test_fork_pull_request_lists_runs_of_its_own_ci_workflow(self):
+        api = FakeApi(PR, [run(workflow_id=FORK_CI)], ci_id=FORK_CI, repo="someone/fork")
+        found = ci.runs_to_check(api, Args())
+        self.assertEqual([r["id"] for _, r in found], [1])
+        self.assertEqual(api.asked_runs_of, {FORK_CI})
+
+    def test_fork_rejects_a_run_of_another_workflow_path(self):
+        other = run(id=8, workflow_id=PR_LINK, path=".github/workflows/pr-link.yml")
+        api = FakeApi(PR, [], by_id={8: other}, ci_id=FORK_CI, repo="someone/fork")
+        with self.assertRaisesRegex(ci.Unmeasurable, f"belongs to workflow {PR_LINK}"):
+            ci.runs_to_check(api, Args(run=8))
+
+    def test_fork_rejects_the_upstream_ci_id(self):
+        # The upstream id is not the CI workflow of the fork
+        api = FakeApi(PR, [], by_id={9: run(id=9, workflow_id=UPSTREAM_CI)}, ci_id=FORK_CI, repo="someone/fork")
+        with self.assertRaisesRegex(ci.Unmeasurable, f"not CI \\({FORK_CI}"):
+            ci.runs_to_check(api, Args(run=9))
+
+    def test_fork_stale_run_is_still_unmeasurable(self):
+        api = FakeApi({**PR, "head": {"ref": "feat/x", "sha": "new"}}, [run(sha="old", workflow_id=FORK_CI)],
+                      ci_id=FORK_CI, repo="someone/fork")
+        with self.assertRaisesRegex(ci.Unmeasurable, "at its head new yet"):
+            ci.runs_to_check(api, Args())
+
+    def test_repository_without_ci_yml_is_unmeasurable(self):
+        with self.assertRaisesRegex(ci.Unmeasurable, "no workflow .github/workflows/ci.yml in someone/fork"):
+            ci.runs_to_check(FakeApi(PR, [], ci_id=None, repo="someone/fork"), Args(run=7))
 
 
 if __name__ == "__main__":
