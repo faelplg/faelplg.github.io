@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════
-   fael.tech — site da marca (layout)
-   Consome apenas os tokens semânticos de brand/tokens.css
-   (--ft-bg, --ft-fg, --ft-line, --ft-accent...). Nenhum hex,
-   rgba ou primitivo (--ft-teal-700, --ft-ink...) é usado aqui.
+   fael.tech - brand site (layout)
+   Consumes only the semantic tokens from brand/tokens.css
+   (--ft-bg, --ft-fg, --ft-line, --ft-accent...). No hex,
+   rgba or primitive (--ft-teal-700, --ft-ink...) is used here.
    ═══════════════════════════════════════════════ */
 
 * { box-sizing: border-box; }
@@ -19,8 +19,8 @@ body {
   letter-spacing: var(--ft-tracking-text);
 }
 
-/* Textura do fundo: fica atrás do conteúdo (z-index -1), então cards,
-   painéis e o avatar, que têm fundo opaco, saem sem textura. */
+/* Background texture: sits behind the content (z-index -1), so cards,
+   panels and the avatar, which have an opaque background, come out without texture. */
 body::before {
   content: "";
   position: fixed;
@@ -121,10 +121,10 @@ a:hover { color: var(--ft-accent-hover); }
 .site-size-cap { font-family: var(--ft-font-mono); font-size: 10.5px; color: var(--ft-fg-muted); }
 
 .site-clearspace { position: relative; display: inline-block; padding: 26px; border: 1px dashed var(--ft-line-strong); border-radius: 4px; }
-/* block: inline, a imagem ganhava a descida da linha e a caixa ficava 7.6px mais alta que larga */
+/* block, not inline: when inline, the image picked up the line descent and the box was 7.6px taller than wide */
 .site-clearspace img { display: block; }
 
-/* Ponteiro sem círculo isolado num contêiner: centro óptico (ver --ft-mark-optical) */
+/* Pointer without a circle, isolated in a container: optical center (see --ft-mark-optical) */
 .site-mark { translate: var(--ft-mark-optical); }
 
 .site-download {
@@ -142,8 +142,8 @@ a:hover { color: var(--ft-accent-hover); }
 .site-download:hover { border-color: var(--ft-accent); background: var(--ft-bg-sunken); }
 .site-download-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
-/* ── Seção de página (.site-section) ──
-   Bloco de conteúdo de uma página do site: número + título e o conteúdo. */
+/* ── Page section (.site-section) ──
+   Content block of a site page: number + title and the content. */
 .site-section { margin-top: var(--ft-space-12); }
 .site-section:first-child { margin-top: 0; }
 .site-section__head {
@@ -163,18 +163,18 @@ a:hover { color: var(--ft-accent-hover); }
   letter-spacing: var(--ft-tracking-display);
 }
 
-/* ── Container de página (.site-container) ──
-   A linha de alinhamento do site: título, texto e a borda das caixas começam
-   aqui. O hero ocupa a largura toda, mas recua o conteúdo pela mesma conta. */
+/* ── Page container (.site-container) ──
+   The site's alignment line: title, text and the box borders start
+   here. The hero spans the full width but insets its content by the same calculation. */
 .site-container {
   width: min(var(--ft-page-max), 100% - 2 * var(--ft-gutter));
   margin-inline: auto;
 }
 
-/* ── Texto corrido (.site-text) ──
-   Três papéis com os tokens --ft-text-*: body (padrão), lead e small.
-   Parágrafo sem classe dentro de .site-section já é body: o :where() zera a
-   especificidade, então o texto de um componente (.site-pillar p) vale sobre ele. */
+/* ── Running text (.site-text) ──
+   Three roles with the --ft-text-* tokens: body (default), lead and small.
+   A paragraph without a class inside .site-section is already body: :where() zeroes the
+   specificity, so a component's text (.site-pillar p) wins over it. */
 .site-text,
 :where(.site-section p) {
   margin: 0;
@@ -185,8 +185,8 @@ a:hover { color: var(--ft-accent-hover); }
   text-wrap: pretty;
 }
 .site-text + .site-text { margin-top: var(--ft-text-gap); }
-/* Na seção, o parágrafo deixa --ft-text-gap (24px) para o que vier depois dele: outro
-   parágrafo, uma lista, uma grade ou um botão */
+/* In the section, a paragraph leaves --ft-text-gap (24px) before whatever follows it: another
+   paragraph, a list, a grid or a button */
 :where(.site-section p:not(:last-child)) { margin-bottom: var(--ft-text-gap); }
 .site-text--lead {
   max-width: var(--ft-measure-narrow);
@@ -201,8 +201,8 @@ a:hover { color: var(--ft-accent-hover); }
   color: var(--ft-fg-muted);
 }
 
-/* ── Cartão de perfil (.site-profile) ──
-   Assinatura de autor: avatar com a expressão Confiante, nome, papel e link. */
+/* ── Profile card (.site-profile) ──
+   Author byline: avatar with the Confident expression, name, role and link. */
 .site-profile {
   display: flex;
   align-items: center;
@@ -225,7 +225,7 @@ a:hover { color: var(--ft-accent-hover); }
   text-decoration: none;
 }
 
-/* ── Ponto de status (.site-status-dot) ── */
+/* ── Status dot (.site-status-dot) ── */
 .site-status-dot {
   width: 6px;
   height: 6px;
@@ -311,7 +311,7 @@ a:hover { color: var(--ft-accent-hover); }
   right: -1px;
   border-width: 1.5px;
 }
-/* ── Pilares (Direction / Motion / Impact) ── */
+/* ── Pillars (Direction / Motion / Impact) ── */
 .site-pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -335,7 +335,7 @@ a:hover { color: var(--ft-accent-hover); }
   .site-pillars { grid-template-columns: 1fr; }
 }
 
-/* ── Linha do tempo de carreira (Trajetória) ── */
+/* ── Career timeline (Trajectory) ── */
 .site-timeline { display: flex; flex-direction: column; }
 .site-timeline__item {
   display: grid;
@@ -372,7 +372,7 @@ a:hover { color: var(--ft-accent-hover); }
   .site-timeline__item { grid-template-columns: 1fr; gap: 4px; }
 }
 
-/* ── Contato ── */
+/* ── Contact ── */
 .site-contact-list { display: flex; flex-direction: column; gap: var(--ft-space-3); max-width: 540px; }
 .site-contact-item {
   display: flex;
@@ -397,9 +397,9 @@ a:hover { color: var(--ft-accent-hover); }
 .site-contact-item__value { font-size: 15px; font-weight: 600; color: var(--ft-fg); }
 .site-contact-item__go { color: var(--ft-accent); font-family: var(--ft-font-mono); font-size: 13px; }
 
-/* ── Estado com avatar (.site-state) ──
-   Vazio, sucesso, erro, carregando e 404 falam com a voz do avatar.
-   Cada estado usa uma expressão fixa; ver a tabela na documentação. */
+/* ── State with avatar (.site-state) ──
+   Empty, success, error, loading and 404 speak in the avatar's voice.
+   Each state uses a fixed expression; see the table in the documentation. */
 .site-state {
   display: flex;
   flex-direction: column;
@@ -410,15 +410,15 @@ a:hover { color: var(--ft-accent-hover); }
   padding: var(--ft-space-8) var(--ft-space-6);
   text-align: center;
 }
-/* flex, e não block: o avatar é inline-flex, e num bloco comum a caixa
-   reservaria a descida da linha de texto (6.6px), ficando mais alta que larga.
-   O anel e a órbita do --loading dependem desta caixa ser um quadrado. */
+/* flex, not block: the avatar is inline-flex, and in a regular block the box
+   would reserve the text line's descent (6.6px), ending up taller than wide.
+   The ring and orbit of --loading depend on this box being a square. */
 .site-state__media {
   position: relative;
   display: flex;
   margin-bottom: var(--ft-space-3);
 }
-/* O avatar aqui é ilustração, não controle: sem o realce de hover */
+/* The avatar here is an illustration, not a control: no hover highlight */
 .site-state .site-avatar { pointer-events: none; }
 .site-state__title {
   margin: 0;
@@ -433,21 +433,21 @@ a:hover { color: var(--ft-accent-hover); }
   font-size: var(--ft-text-small-size);
   line-height: var(--ft-text-small-leading);
   color: var(--ft-fg-muted);
-  text-wrap: pretty;  /* sem palavra sozinha na última linha */
+  text-wrap: pretty;  /* no lone word on the last line */
 }
 .site-state__action { margin-top: var(--ft-space-3); }
 
-/* Carregando: dois pontos de tamanhos e velocidades diferentes orbitam o
-   avatar no mesmo anel, eco da órbita da marca.
-   - anel: outline de 1px afastado --ring-gap do avatar; o meio do traço
-     fica a (--ring-gap + 0.5px) da borda do avatar;
-   - trilha de cada ponto: passa metade do ponto além desse meio, e o ponto
-     é desenhado a metade do seu tamanho da borda da trilha. Assim o centro
-     de qualquer ponto corre exatamente sobre o meio do traço. */
+/* Loading: two dots of different sizes and speeds orbit the
+   avatar on the same ring, an echo of the brand orbit.
+   - ring: 1px outline offset --ring-gap from the avatar; the middle of the stroke
+     sits (--ring-gap + 0.5px) from the avatar edge;
+   - track of each dot: extends half a dot past that middle, and the dot
+     is drawn half its size from the track edge. So the center
+     of any dot runs exactly along the middle of the stroke. */
 .site-state--loading .site-state__media {
   --ring-gap: var(--ft-space-2);
-  --dot: 6px;        /* ponto maior, mais lento */
-  --dot-small: 4px;  /* ponto menor, mais rápido */
+  --dot: 6px;        /* larger dot, slower */
+  --dot-small: 4px;  /* smaller dot, faster */
   border-radius: 50%;
   outline: 1px solid var(--ft-line);
   outline-offset: var(--ring-gap);
@@ -468,14 +468,14 @@ a:hover { color: var(--ft-accent-hover); }
 }
 .site-state--loading .site-state__media::before {
   --size: var(--dot-small);
-  rotate: 150deg;  /* começa à frente, e não fica sobre o outro quando parado */
+  rotate: 150deg;  /* starts ahead, so it does not sit on top of the other when stopped */
   animation-duration: 1.4s;
 }
 
 /* ── Node card (.site-node) ──
-   Ficha compacta de projeto, métrica, decisão ou pessoa. O contorno é um fio
-   de 1px que nasce forte no topo e some embaixo: o fundo pinta a caixa de
-   padding, o gradiente pinta só a borda. */
+   Compact card for a project, metric, decision or person. The outline is a
+   1px line that starts strong at the top and fades at the bottom: the background paints the
+   padding box, the gradient paints only the border. */
 .site-node {
   --node-wire: var(--ft-line-strong);
   --node-pad: var(--ft-space-5);
@@ -496,7 +496,7 @@ a:hover { color: var(--ft-accent-hover); }
 .site-node:hover,
 .site-node.is-hover-node { translate: 0 calc(-1 * var(--ft-space-2)); box-shadow: var(--ft-shadow-lg); }
 
-/* Destaque: fio na cor da marca e um halo que acende de dentro */
+/* Highlight: brand-colored line and a halo that lights up from inside */
 .site-node--accent {
   --node-wire: var(--ft-accent);
   background:
@@ -515,7 +515,7 @@ a:hover { color: var(--ft-accent-hover); }
 }
 .site-node__who { display: flex; align-items: center; gap: var(--ft-space-3); min-width: 0; }
 
-/* Faixa de cabeçalho que encosta nas bordas do card */
+/* Header band that touches the card edges */
 .site-node__bar {
   display: flex;
   align-items: center;
@@ -527,7 +527,7 @@ a:hover { color: var(--ft-accent-hover); }
   color: var(--ft-fg-muted);
 }
 
-/* Identificador de sistema: o código que nomeia o nó */
+/* System identifier: the code that names the node */
 .site-node__id {
   font-family: var(--ft-font-mono);
   font-size: 11px;
@@ -571,7 +571,7 @@ a:hover { color: var(--ft-accent-hover); }
 .site-node__title--sm { font-size: 14px; }
 .site-node__text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ft-fg-muted); text-wrap: pretty; }
 
-/* Pilha técnica: etiquetas mono, sem cor de marca para não competir com o chip */
+/* Tech stack: mono tags, no brand color so they do not compete with the chip */
 .site-node__tags { display: flex; flex-wrap: wrap; gap: var(--ft-space-2); margin: 0; padding: 0; list-style: none; }
 .site-node__tags li {
   padding: var(--ft-space-1) var(--ft-space-2);
@@ -581,10 +581,10 @@ a:hover { color: var(--ft-accent-hover); }
   font-size: 11px;
   color: var(--ft-fg-muted);
 }
-/* Empurra o que vem depois para o pé quando o card estica na grade */
+/* Pushes what follows to the foot when the card stretches in the grid */
 .site-node__push { margin-top: auto; }
 
-/* Rodapé separado por fio, para rótulo e valor */
+/* Footer separated by a line, for label and value */
 .site-node__foot {
   display: flex;
   align-items: center;
@@ -601,7 +601,7 @@ a:hover { color: var(--ft-accent-hover); }
 }
 .site-node__link:hover { color: var(--ft-accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Ação de largura total no pé do card */
+/* Full-width action at the foot of the card */
 .site-node__action {
   display: flex;
   align-items: center;
@@ -622,8 +622,8 @@ a:hover { color: var(--ft-accent-hover); }
 .site-node__action:hover span { color: var(--ft-accent); translate: var(--ft-space-1) 0; }
 .site-node__action:focus-visible { outline: 2px solid var(--ft-accent); outline-offset: 2px; }
 
-/* Em linha: identidade à esquerda e rodapé em coluna à direita, quando o
-   card tem largura; estreito, volta ao rodapé com fio no topo */
+/* Inline: identity on the left and footer in a column on the right, when the
+   card is wide enough; narrow, it goes back to the footer with a top line */
 .site-node--inline { container-type: inline-size; }
 .site-node__row { display: flex; flex-direction: column; gap: var(--ft-space-5); }
 @container (min-width: 400px) {
@@ -638,7 +638,7 @@ a:hover { color: var(--ft-accent-hover); }
   }
 }
 
-/* Item verificado (decisão aceita, critério cumprido) */
+/* Verified item (accepted decision, criterion met) */
 .site-node__check {
   display: flex;
   align-items: center;
@@ -660,9 +660,9 @@ a:hover { color: var(--ft-accent-hover); }
   box-shadow: 0 0 0 3px var(--ft-accent-ring);
 }
 
-/* ── Medidor (.site-meter) ──
-   Barra fina com halo. --from marca onde o valor começou: o trecho até ali
-   fica neutro e o crescimento sai na cor da marca. */
+/* ── Meter (.site-meter) ──
+   Thin bar with a halo. --from marks where the value started: the stretch up to there
+   stays neutral and the growth comes out in the brand color. */
 .site-meter { display: flex; flex-direction: column; gap: var(--ft-space-2); }
 .site-meter__head {
   display: flex;
@@ -693,8 +693,8 @@ a:hover { color: var(--ft-accent-hover); }
 }
 
 /* ── Architecture card (.site-arch) ──
-   Capacidade em destaque: texto de um lado, um palco com canvas vivo do
-   outro. A grade 7/5/12 só existe com espaço; abaixo de 720px tudo empilha. */
+   Featured capability: text on one side, a stage with a live canvas on the
+   other. The 7/5/12 grid only exists when there is room; below 720px everything stacks. */
 .site-archs { container: archs / inline-size; }
 .site-archs__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ft-space-6); }
 @container archs (min-width: 720px) {
@@ -715,7 +715,7 @@ a:hover { color: var(--ft-accent-hover); }
   box-shadow: var(--ft-shadow-sm);
   transition: border-color var(--ft-duration-slow) ease;
 }
-/* Véu de cor que entra no hover, vindo do lado do texto */
+/* Color veil that enters on hover, coming from the text side */
 .site-arch::before {
   content: "";
   position: absolute;
@@ -762,10 +762,10 @@ a:hover { color: var(--ft-accent-hover); }
   height: 100%;
   pointer-events: none;
 }
-/* Palco antes do texto (no card estreito da grade) */
+/* Stage before the text (in the narrow grid card) */
 .site-arch--stage-first .site-arch__stage { order: -1; flex: none; height: 256px; border-top: 0; border-bottom: 1px solid var(--ft-line); }
 
-/* Cantoneiras: marcas de registro nos cantos do palco */
+/* Corner marks: registration marks at the corners of the stage */
 .site-arch__corner {
   position: absolute;
   width: var(--ft-space-2);
@@ -777,7 +777,7 @@ a:hover { color: var(--ft-accent-hover); }
 .site-arch__corner--bl { bottom: var(--ft-space-5); left: var(--ft-space-5); border-bottom-width: 1px; border-left-width: 1px; }
 .site-arch__corner--br { bottom: var(--ft-space-5); right: var(--ft-space-5); border-bottom-width: 1px; border-right-width: 1px; }
 
-/* Com largura, texto e palco ficam lado a lado (o card estreito continua em coluna) */
+/* With room, text and stage sit side by side (the narrow card stays in a column) */
 @container (min-width: 560px) {
   .site-arch:not(.site-arch--stage-first) .site-arch__inner { flex-direction: row; }
   .site-arch:not(.site-arch--stage-first) .site-arch__text { flex: 0 0 50%; padding: var(--ft-space-12); }
@@ -786,7 +786,7 @@ a:hover { color: var(--ft-accent-hover); }
   .site-arch.site-arch--wide .site-arch__stage { min-height: 320px; }
 }
 
-/* ── Responsivo ── */
+/* ── Responsive ── */
 @media (max-width: 640px) {
   .site-grid-3 { grid-template-columns: 1fr 1fr; }
 }
@@ -795,7 +795,7 @@ a:hover { color: var(--ft-accent-hover); }
   .site-grid-3 { grid-template-columns: 1fr; }
 }
 
-/* ── Botão pill com elevação e órbita de marca ── */
+/* ── Pill button with elevation and brand orbit ── */
 .foundation-button {
   display: inline-flex;
   align-items: center;

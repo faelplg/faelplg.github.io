@@ -86,7 +86,12 @@
 }
 .site-flag img { display: block; width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px var(--ft-line); }
 .site-flag--current img { box-shadow: 0 0 0 1px var(--ft-bg-sunken), 0 0 0 2px var(--ft-accent); }
+/* Hit area of the flag link: 28x30 CSS px, over the 24x24 of WCAG 2.2 SC 2.5.8.
+   The negative margin takes back the extra padding, so the bar keeps its height
+   and the flag image stays where it was. */
 .ds-hero__nav a.site-flag {
+  padding-block: var(--ft-space-2);
+  margin-block: calc(-1 * var(--ft-space-1));
   opacity: 0.45;
   filter: grayscale(0.7);
   transition: opacity var(--ft-duration-fast) ease, filter var(--ft-duration-fast) ease;
@@ -125,7 +130,11 @@
     padding: var(--ft-space-3) var(--ft-space-3) var(--ft-space-1);
     border-top: 1px solid var(--ft-line);
   }
-  .site-menu:not([data-open="false"]) .ds-hero__nav a.site-flag { display: inline-flex; padding: var(--ft-space-1); }
+  .site-menu:not([data-open="false"]) .ds-hero__nav a.site-flag {
+    display: inline-flex;
+    padding: var(--ft-space-2) var(--ft-space-1);
+    margin-block: calc(-1 * var(--ft-space-1));
+  }
 }
 
 /* ── Seções de página ──
