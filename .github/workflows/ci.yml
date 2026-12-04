@@ -21,6 +21,29 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint:html
+      # Accessibility baseline of the hero nav bar (issue #33): contrast of the tokens,
+      # 24x24 targets (own check and axe-core target-size) and the focus outline, on the
+      # site served locally. It shares this required job and its bun install (axe-core).
+      # Node 24 for the built-in WebSocket; the runner already has google-chrome.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Contrast of brand/tokens.css
+        run: python3 tools/check-ft-a11y-tokens.py
+      - name: Test the accessibility checks
+        timeout-minutes: 3
+        run: |
+          python3 -m unittest discover -s tools
+          node --test "tools/*.test.mjs"
+      - name: Hero nav target size
+        timeout-minutes: 2
+        run: node tools/check-hero-nav-targets.mjs
+      - name: Hero nav target size (axe-core, WCAG 2.2 SC 2.5.8)
+        timeout-minutes: 2
+        run: node tools/check-hero-nav-axe.mjs
+      - name: Focus outline
+        timeout-minutes: 2
+        run: node tools/check-hero-nav-focus.mjs
 
   links:
     name: Internal links

@@ -46,10 +46,18 @@
   gap: var(--ft-space-4);
   padding: var(--ft-space-6) var(--hero-inset) 0;
 }
+/* Wordmark and section links: at least 24 by 24 CSS px of hit area (WCAG 2.2
+   SC 2.5.8) without moving the layout. The wordmark grows 4 px up and down
+   with padding and gives the same 4 px back with a negative margin, so the bar
+   keeps its height. The links stay inline: vertical padding on an inline box
+   widens the clickable area and does not change the line. 8 px, not 4, keeps
+   the current-page underline clear of the focus ring's bottom edge. */
 .ds-hero__brand {
   display: inline-flex;
   align-items: center;
   gap: var(--ft-space-2);
+  margin-block: calc(-1 * var(--ft-space-1));
+  padding-block: var(--ft-space-1);
   color: inherit;
   text-decoration: none;
 }
@@ -65,7 +73,11 @@
   font-size: 14px;
   font-weight: 500;
 }
-.ds-hero__nav a { color: var(--ft-fg-muted); text-decoration: none; }
+.ds-hero__nav a {
+  padding-block: var(--ft-space-2);
+  color: var(--ft-fg-muted);
+  text-decoration: none;
+}
 .ds-hero__nav a:hover { color: var(--ft-fg); }
 /* Current page: full-strength text and a brand-colored line underneath */
 .ds-hero__nav a[aria-current="page"] {

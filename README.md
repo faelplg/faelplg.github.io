@@ -52,6 +52,10 @@ docs/
     content-map.md              → pt/en page map with the purpose of each page
 tools/
   og-image.html              → source of the sharing image (the command to generate it is in the comment at the top)
+  check-ft-a11y-tokens.py    → contrast of brand/tokens.css (text 4.5:1, --ft-line-control 3:1), light and dark
+  check-hero-nav-*.mjs       → hero nav bar in headless Chrome: 24x24 targets, axe-core target-size, focus outline
+  check-ci-duration.py       → CI wall clock of a pull request or master run against the caps of issue #33
+  cdp.mjs, *test*            → local server and Chrome harness, and the tests of the checks
 llms.txt                  → machine-readable index at the root (llms.txt convention)
 vercel.json               → redirects from old addresses (manual, horizonte, en/sobre, en/contato)
 AGENTS.md                 → instructions for AI agents working in this repository
@@ -77,8 +81,8 @@ Validate the HTML before opening a pull request:
 bun run lint:html
 ```
 
-[CI](.github/workflows/ci.yml) runs HTML validation and the internal-links check on pull requests
-and pushes to `master`. The links job uses `lycheeverse/lychee-action@v2` offline to check local
+[CI](.github/workflows/ci.yml) runs HTML validation, the accessibility checks of the hero nav bar
+and the internal-links check on pull requests and pushes to `master`. The links job uses `lycheeverse/lychee-action@v2` offline to check local
 pages, assets and fragments, excluding `/_vercel/` endpoints injected at deployment. With the
 Lychee CLI installed, run the equivalent check locally from the repository root:
 
@@ -87,6 +91,19 @@ lychee --offline --include-fragments --no-progress --root-dir "$PWD" \
   --exclude '/_vercel/' \
   './*.html' './en/*.html' './estudos/*.html' './en/studies/*.html' \
   './boletins/*.html' './en/bulletins/*.html'
+```
+
+The accessibility checks serve the repository root on a local port, block every other host and
+drive headless Chrome through the DevTools protocol (Node 22+, no browser library). They find
+Chrome at its macOS or Linux path, or in the `CHROME` variable:
+
+```sh
+python3 tools/check-ft-a11y-tokens.py   # contrast of brand/tokens.css
+node tools/check-hero-nav-targets.mjs   # 24x24 CSS px targets in .ds-hero__bar, layout unchanged
+node tools/check-hero-nav-axe.mjs       # axe-core target-size (WCAG 2.2 SC 2.5.8) on the same targets
+node tools/check-hero-nav-focus.mjs     # 2 px focus outline, light and dark
+python3 -m unittest discover -s tools && node --test "tools/*.test.mjs"
+python3 tools/check-ci-duration.py      # CI wall clock of this branch's pull request (gh or GITHUB_TOKEN)
 ```
 
 Deployments run on Vercel from `master`.

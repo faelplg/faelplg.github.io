@@ -39,6 +39,7 @@ assets/main.js                                            → hero bar menu and 
 vercel.json                                               → redirects from old addresses
 assets/img/                                               → site images (e.g. avatar/avatar-busto.webp for the home hero, og/fael-tech.png for sharing)
 tools/og-image.html                                       → sharing image source; the command to generate the PNG is at the top of the file
+tools/check-*.{py,mjs}, cdp.mjs, *test*                   → accessibility checks run in CI (tokens contrast, hero nav target size, axe-core, focus) and their tests
 brand/                                                    → single source of truth for the brand (see section below)
 docs/ai/overview.md                                       → purpose, tone of voice, content guidelines
 docs/ai/facts.md                                          → canonical career/bio facts (single source of numbers/dates)
@@ -180,8 +181,10 @@ The site should feel alive without becoming cluttered. Rules for any new or modi
 
 ## Local testing
 
-No dev server is configured in `package.json`. CI runs `bun run lint:html` and the offline
-internal-links check, including fragments. See [Local development in README.md](README.md#local-development)
+No dev server is configured in `package.json`. CI runs `bun run lint:html`, the offline
+internal-links check, including fragments, and the accessibility checks of the hero nav bar in
+`tools/` (contrast of `brand/tokens.css`, 24x24 CSS px targets with an own check and axe-core,
+and the 2 px focus outline), which serve the site locally in headless Chrome. See [Local development in README.md](README.md#local-development)
 for installation, static preview and validation commands.
 
 Also check pages visually in a browser: verify layout, internal links, pt<->en `hreflang` and

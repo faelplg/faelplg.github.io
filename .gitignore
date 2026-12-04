@@ -37,6 +37,9 @@ bun.lockb
 .env
 .env.*.local
 
+# Python bytecode from the tools/ checks and tests
+__pycache__/
+
 # Arquivos temporários
 *.tmp
 *.zip

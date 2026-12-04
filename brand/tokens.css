@@ -1,28 +1,28 @@
 /* ═══════════════════════════════════════════════
-   fael.tech — tokens de marca
-   AI as an Arrow · identidade visual v2.0
+   fael.tech - brand tokens
+   AI as an Arrow · visual identity v2.0
 
-   Duas camadas:
-   1. Primitivos: valores brutos (hex, rgba). Só este arquivo os usa.
-   2. Semânticos: nomes por função. Componentes consomem apenas estes.
+   Two layers:
+   1. Primitives: raw values (hex, rgba). Only this file uses them.
+   2. Semantics: names by role. Components consume only these.
 
-   Tema: cada semântico que muda com o tema usa light-dark(claro, escuro).
-   O valor segue o color-scheme do elemento, então:
-   - :root segue o sistema, ou o data-theme="light|dark" escolhido;
-   - qualquer trecho pode fixar um tema com color-scheme: light|dark.
+   Theme: each semantic token that changes with the theme uses light-dark(light, dark).
+   The value follows the element's color-scheme, so:
+   - :root follows the system, or the chosen data-theme="light|dark";
+   - any section can pin a theme with color-scheme: light|dark.
    ═══════════════════════════════════════════════ */
 
-/* Fontes: quem consome este arquivo carrega as três famílias num único <link>:
+/* Fonts: whoever consumes this file loads the three families in a single <link>:
    https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap
 
-   Fallback métrico da Newsreader: Georgia ajustada para ocupar a mesma largura
-   e altura, então a troca de fonte (display=swap) não empurra o layout.
-   Largura medida nos títulos reais do site, em 375px e 1440px, contra a
-   Georgia Bold e sem letter-spacing (o fallback recebe o mesmo tracking, que
-   o size-adjust não escala): 84.9% no peso 600 e 86.9% no 650. Medir no
-   canvas não serve: ele ignora o tamanho óptico de cada título.
-   Métricas verticais da Newsreader: ascent 0.74 em, descent 0.26 em,
-   divididas pelo size-adjust. */
+   Newsreader metric fallback: Georgia adjusted to take the same width
+   and height, so the font swap (display=swap) does not shift the layout.
+   Width measured on the site's real headings, at 375px and 1440px, against
+   Georgia Bold and without letter-spacing (the fallback gets the same tracking, which
+   size-adjust does not scale): 84.9% at weight 600 and 86.9% at 650. Measuring on
+   canvas does not work: it ignores the optical size of each heading.
+   Newsreader vertical metrics: ascent 0.74 em, descent 0.26 em,
+   divided by size-adjust. */
 @font-face {
   font-family: 'Newsreader Fallback';
   src: local('Georgia Bold'), local('Georgia-Bold');
@@ -47,107 +47,111 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 :root {
-  /* ═══ 1. Primitivos ═══ */
+  /* ═══ 1. Primitives ═══ */
 
-  /* ── Escala teal de marca ── */
-  --ft-teal-900: #042F2E;    /* profundidade — fundos imersivos */
-  --ft-teal-800: #115E59;    /* hover no claro — 7.6:1 com texto branco */
-  --ft-teal-700: #0F766E;    /* marca — fundos claros */
-  --ft-teal-500: #14B8A6;    /* realce — anéis, pressionado no escuro */
-  --ft-teal-300: #2DD4BF;    /* marca — fundos escuros */
-  --ft-teal-100: #5EEAD4;    /* detalhe — texto ativo sobre escuro */
+  /* ── Brand teal scale ── */
+  --ft-teal-900: #042F2E;    /* depth - immersive backgrounds */
+  --ft-teal-800: #115E59;    /* hover on light - 7.6:1 with white text */
+  --ft-teal-700: #0F766E;    /* brand - light backgrounds */
+  --ft-teal-500: #14B8A6;    /* highlight - rings, pressed on dark */
+  --ft-teal-300: #2DD4BF;    /* brand - dark backgrounds */
+  --ft-teal-100: #5EEAD4;    /* detail - active text on dark */
 
-  /* ── Neutros ── */
-  --ft-ink: #111827;         /* tinta — texto e 1 cor */
-  --ft-paper: #F7F8F5;       /* papel — canvas padrão */
+  /* ── Neutrals ── */
+  --ft-ink: #111827;         /* ink - text and one-color marks */
+  --ft-paper: #F7F8F5;       /* paper - default canvas */
   --ft-white: #FFFFFF;
   --ft-stone-100: #EEF2ED;
   --ft-stone-200: #D9DED7;
   --ft-stone-300: #BFC8BD;
-  --ft-gray-500: #636A76;   /* 5.1:1 sobre paper, 4.8:1 sobre stone-100 */
+  --ft-stone-500: #818B7F;   /* control border - 3.1:1 on stone-100, 3.3:1 on paper */
+  --ft-gray-500: #636A76;   /* 5.1:1 on paper, 4.8:1 on stone-100 */
   --ft-slate-200: #E2E8F0;
-  --ft-slate-400: #94A3B8;  /* 6.9:1 sobre ink */
-  --ft-ivory: #FFFDF0;       /* fundo marfim quente do deck do avatar */
+  --ft-slate-400: #94A3B8;  /* 6.9:1 on ink */
+  --ft-ivory: #FFFDF0;       /* warm ivory background of the avatar deck */
 
-  /* ── Neutros noturnos (modo escuro, levemente esverdeados como o papel) ── */
+  /* ── Night neutrals (dark mode, slightly greenish like the paper) ── */
   --ft-night-950: #0A0F10;
   --ft-night-900: #121A1B;
   --ft-night-800: #1A2426;
   --ft-night-700: #263133;
   --ft-night-600: #3A4749;
+  --ft-night-500: #657375;   /* control border in dark - 3.2:1 on night-800, 3.9:1 on night-950 */
   --ft-mist-400: #9AA3A0;
   --ft-mist-200: #E6EBE8;
 
-  /* ── Estado ── */
+  /* ── State ── */
   --ft-green-500: #10B981;
 
-  /* ═══ 2. Semânticos ═══ */
+  /* ═══ 2. Semantics ═══ */
 
-  /* ── Fundos ── */
-  --ft-bg: light-dark(var(--ft-paper), var(--ft-night-950));            /* canvas da página */
-  --ft-bg-raised: light-dark(var(--ft-white), var(--ft-night-900));      /* cards, painéis, campos */
-  --ft-bg-sunken: light-dark(var(--ft-stone-100), var(--ft-night-800));  /* áreas recuadas, hover de lista, código inline */
-  --ft-bg-inverse: var(--ft-ink);        /* blocos que ficam escuros em qualquer tema */
+  /* ── Backgrounds ── */
+  --ft-bg: light-dark(var(--ft-paper), var(--ft-night-950));            /* page canvas */
+  --ft-bg-raised: light-dark(var(--ft-white), var(--ft-night-900));      /* cards, panels, fields */
+  --ft-bg-sunken: light-dark(var(--ft-stone-100), var(--ft-night-800));  /* recessed areas, list hover, inline code */
+  --ft-bg-inverse: var(--ft-ink);        /* blocks that stay dark in any theme */
 
-  /* ── Texto ── */
+  /* ── Text ── */
   --ft-fg: light-dark(var(--ft-ink), var(--ft-mist-200));
   --ft-fg-muted: light-dark(var(--ft-gray-500), var(--ft-mist-400));
-  --ft-fg-inverse: var(--ft-paper);      /* texto sobre --ft-bg-inverse */
+  --ft-fg-inverse: var(--ft-paper);      /* text on --ft-bg-inverse */
 
-  /* ── Linhas ── */
+  /* ── Lines ── */
   --ft-line: light-dark(var(--ft-stone-200), var(--ft-night-700));
   --ft-line-strong: light-dark(var(--ft-stone-300), var(--ft-night-600));
-  --ft-line-inverse: rgba(255, 255, 255, 0.2);   /* linhas sobre --ft-bg-inverse */
+  /* Border of an unchecked checkbox, radio, switch or field: 3:1 on bg, bg-raised and bg-sunken (WCAG 1.4.11) */
+  --ft-line-control: light-dark(var(--ft-stone-500), var(--ft-night-500));
+  --ft-line-inverse: rgba(255, 255, 255, 0.2);   /* lines on --ft-bg-inverse */
 
-  /* ── Destaque (marca) ── */
+  /* ── Accent (brand) ── */
   --ft-accent: light-dark(var(--ft-teal-700), var(--ft-teal-300));
   --ft-accent-hover: light-dark(var(--ft-teal-800), var(--ft-teal-100));
   --ft-accent-pressed: light-dark(var(--ft-teal-900), var(--ft-teal-500));
   --ft-accent-ring: light-dark(rgba(20, 184, 166, 0.18), rgba(45, 212, 191, 0.24));
   --ft-on-accent: light-dark(var(--ft-white), var(--ft-ink));
 
-  /* Destaque sobre fundo inverso (escuro) */
+  /* Accent on inverse (dark) background */
   --ft-accent-inverse: var(--ft-teal-300);
-  --ft-accent-inverse-strong: var(--ft-teal-100);  /* texto de destaque sobre escuro */
+  --ft-accent-inverse-strong: var(--ft-teal-100);  /* accent text on dark */
   --ft-accent-inverse-hover: var(--ft-accent-inverse-strong);
   --ft-on-accent-inverse: var(--ft-ink);
 
-  /* ── Estado ── */
+  /* ── State ── */
   --ft-success: var(--ft-green-500);
   --ft-success-glow: rgba(16, 185, 129, 0.4);
 
-  /* ── Código ── */
+  /* ── Code ── */
   --ft-code-bg: var(--ft-ink);
   --ft-code-fg: var(--ft-slate-200);
   --ft-code-comment: var(--ft-slate-400);
   --ft-code-token: var(--ft-teal-300);
 
-  /* ── Elevação ── */
+  /* ── Elevation ── */
   --ft-shadow-sm: 0 4px 12px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4));
   --ft-shadow-md: 0 8px 20px light-dark(rgba(4, 47, 46, 0.12), rgba(0, 0, 0, 0.5));
   --ft-shadow-lg: 0 12px 32px light-dark(rgba(4, 47, 46, 0.08), rgba(0, 0, 0, 0.45));
   --ft-shadow-accent: 0 16px 36px light-dark(rgba(15, 118, 110, 0.16), rgba(45, 212, 191, 0.14));
   --ft-shadow-drawer: 16px 0 40px light-dark(rgba(4, 47, 46, 0.12), rgba(0, 0, 0, 0.6));
-  --ft-scrim: light-dark(rgba(17, 24, 39, 0.32), rgba(0, 0, 0, 0.6));  /* véu atrás de gavetas e modais */
+  --ft-scrim: light-dark(rgba(17, 24, 39, 0.32), rgba(0, 0, 0, 0.6));  /* veil behind drawers and modals */
 
-  /* ── Centro óptico do ponteiro sem círculo ──
-     O SVG ocupa o quadro 400×400 inteiro, mas o peso visual do ponteiro está
-     em (51.9%, 38.8%). Deslocar metade do caminho é o ajuste óptico usual.
-     As versões com círculo já têm o anel no centro do próprio arquivo. */
+  /* ── Optical center of the pointer without a circle ──
+     The SVG fills the whole 400×400 frame, but the pointer's visual weight is
+     at (51.9%, 38.8%). Shifting halfway is the usual optical adjustment.
+     The versions with a circle already have the ring centered in the file itself. */
   --ft-mark-optical: -1% 5%;
 
-  /* ── Textura do fundo ──
-     Ruído SVG (160px, sem emenda) usado como máscara: onde o ruído é claro,
-     aparece --ft-grain. A cor com transparência dá a intensidade por tema. */
+  /* ── Background texture ──
+     SVG noise (160px, seamless) used as a mask: where the noise is light,
+     --ft-grain shows. The color with transparency sets the intensity per theme. */
   --ft-grain: light-dark(rgba(17, 24, 39, 0.05), rgba(230, 235, 232, 0.045));
   --ft-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  /* ── Liquid glass — o campo por onde a seta atravessa ──
-     Superfícies translúcidas para camadas digitais.
-     O símbolo permanece sempre sólido. */
-  --ft-glass-fill: rgba(255, 255, 255, 0.55);        /* vidro sobre claro */
-  --ft-glass-fill-dark: rgba(255, 255, 255, 0.08);   /* vidro sobre escuro */
-  --ft-glass-tint: rgba(45, 212, 191, 0.12);         /* tingimento teal */
+  /* ── Liquid glass - the field the arrow passes through ──
+     Translucent surfaces for digital layers.
+     The symbol always stays solid. */
+  --ft-glass-fill: rgba(255, 255, 255, 0.55);        /* glass on light */
+  --ft-glass-fill-dark: rgba(255, 255, 255, 0.08);   /* glass on dark */
+  --ft-glass-tint: rgba(45, 212, 191, 0.12);         /* teal tint */
   --ft-glass-border: rgba(255, 255, 255, 0.45);
   --ft-glass-border-dark: rgba(255, 255, 255, 0.16);
   --ft-glass-blur: 20px;
@@ -155,46 +159,46 @@
   --ft-glass-shadow: 0 8px 32px rgba(4, 47, 46, 0.18);
   --ft-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
-  /* Fundo imersivo padrão para camadas glass (nunca no símbolo) */
+  /* Default immersive background for glass layers (never on the symbol) */
   --ft-depth-bg: radial-gradient(120% 90% at 20% 10%, var(--ft-teal-700) 0%, var(--ft-teal-900) 70%);
 
-  /* ── Tipografia ── */
-  --ft-font-display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;  /* h1 e h2 */
-  --ft-font-sans: 'IBM Plex Sans', system-ui, sans-serif;                /* texto, botões, h3+ */
-  --ft-font-mono: 'JetBrains Mono', ui-monospace, monospace;             /* rótulos, números, código */
+  /* ── Typography ── */
+  --ft-font-display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;  /* h1 and h2 */
+  --ft-font-sans: 'IBM Plex Sans', system-ui, sans-serif;                /* text, buttons, h3+ */
+  --ft-font-mono: 'JetBrains Mono', ui-monospace, monospace;             /* labels, numbers, code */
   --ft-weight-display: 650;       /* h1 */
   --ft-weight-display-sub: 600;   /* h2 */
-  --ft-tracking-display: 0.01em;  /* títulos em Newsreader: o mesmo ar do texto */
-  --ft-tracking-tight: -0.025em; /* wordmark e títulos grandes em sans */
+  --ft-tracking-display: 0.01em;  /* Newsreader headings: the same breathing room as body text */
+  --ft-tracking-tight: -0.025em; /* wordmark and large sans headings */
   --ft-tracking-wide: 0.06em;    /* eyebrows uppercase */
 
-  /* ── Texto corrido: três papéis ──
-     lead abre a página ou a seção, body é o parágrafo comum, small vive
-     dentro de cards e listas. Quem usa: .site-text e o lead do hero.
-     A IBM Plex Sans é estreita e tem o x alto: em tamanhos menores ela pede
-     entrelinha generosa e um pouco de ar entre as letras para a leitura
-     dinâmica (varrer o texto com o olho) não cansar. */
+  /* ── Running text: three roles ──
+     lead opens the page or section, body is the regular paragraph, small lives
+     inside cards and lists. Used by: .site-text and the hero lead.
+     IBM Plex Sans is narrow and has a tall x-height: at smaller sizes it needs
+     generous line height and a little letter spacing so that scanning
+     (sweeping the text with the eye) does not tire the reader. */
   --ft-text-lead-size: 19px;
   --ft-text-lead-leading: 1.6;
   --ft-text-body-size: 17px;
   --ft-text-body-leading: 1.7;
   --ft-text-small-size: 15px;
   --ft-text-small-leading: 1.65;
-  --ft-tracking-text: 0.01em;    /* texto corrido em IBM Plex Sans */
-  --ft-text-gap: var(--ft-space-6);     /* entre parágrafos */
-  --ft-text-item-gap: var(--ft-space-3); /* entre itens de lista */
-  /* Largura de linha em ch: acompanha o tamanho da fonte de quem a usa */
+  --ft-tracking-text: 0.01em;    /* running text in IBM Plex Sans */
+  --ft-text-gap: var(--ft-space-6);     /* between paragraphs */
+  --ft-text-item-gap: var(--ft-space-3); /* between list items */
+  /* Line width in ch: follows the font size of whoever uses it */
   --ft-measure: 65ch;         /* body */
-  --ft-measure-narrow: 44ch;  /* lead, small e texto centralizado */
+  --ft-measure-narrow: 44ch;  /* lead, small and centered text */
 
-  /* ── Página ──
-     A linha de alinhamento do site: uma coluna de até 1120px com margem
-     lateral fluida. Texto e caixas começam nela, inclusive dentro do hero. */
+  /* ── Page ──
+     The site's alignment line: a column up to 1120px wide with a fluid
+     side margin. Text and boxes start on it, including inside the hero. */
   --ft-page-max: 1120px;
   --ft-gutter: clamp(var(--ft-space-6), 5vw, var(--ft-space-20));
 
-  /* ── Espaçamento — escala base 4px ──
-     Todo margin, padding e gap deve sair desta escala. */
+  /* ── Spacing - 4px base scale ──
+     Every margin, padding and gap must come from this scale. */
   --ft-space-1: 4px;
   --ft-space-2: 8px;
   --ft-space-3: 12px;
@@ -208,25 +212,25 @@
   --ft-space-20: 80px;
   --ft-space-24: 96px;
 
-  /* ── Raios ── */
+  /* ── Radii ── */
   --ft-radius-sm: 6px;
   --ft-radius-md: 10px;
   --ft-radius-lg: 16px;
   --ft-radius-xl: 24px;
 
-  /* ── Movimento ── */
+  /* ── Motion ── */
   --ft-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ft-duration-fast: 120ms;
   --ft-duration-base: 220ms;
   --ft-duration-slow: 420ms;
 
-  /* ── Avatar — Identidade Ilustrada 2D ── */
+  /* ── Avatar - 2D illustrated identity ── */
   --ft-avatar-size-xl: 120px;
   --ft-avatar-size-lg: 64px;
   --ft-avatar-size-md: 48px;
   --ft-avatar-size-sm: 36px;
   --ft-avatar-size-xs: 24px;
-  /* Raio do squircle: 25% do lado, ajustado à grade de 4px */
+  /* Squircle radius: 25% of the side, snapped to the 4px grid */
   --ft-avatar-radius-xl: 32px;
   --ft-avatar-radius-lg: 16px;
   --ft-avatar-radius-md: 12px;
@@ -237,7 +241,7 @@
   --ft-avatar-border: 1px solid var(--ft-line);
 }
 
-/* Superfície liquid glass pronta para uso */
+/* Ready-to-use liquid glass surface */
 .ft-glass {
   background: linear-gradient(var(--ft-glass-tint), var(--ft-glass-tint)), var(--ft-glass-fill);
   -webkit-backdrop-filter: blur(var(--ft-glass-blur)) saturate(1.4);
