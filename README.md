@@ -50,6 +50,8 @@ docs/
     overview.md                → site purpose, structure, tone of voice
     facts.md                    → canonical career/bio facts (single source of numbers and dates)
     content-map.md              → pt/en page map with the purpose of each page
+scripts/
+  serve.py, test_serve.py    → hardened local preview server and its tests
 tools/
   og-image.html              → source of the sharing image (the command to generate it is in the comment at the top)
   check-ft-a11y-tokens.py    → contrast of brand/tokens.css (text 4.5:1, --ft-line-control 3:1), light and dark
@@ -69,10 +71,11 @@ Install dependencies with Bun:
 bun install --frozen-lockfile
 ```
 
-There is no build step. Serve the repository root with any static server, for example:
+There is no build step. Serve the repository root at http://localhost:4174/
+(loopback only, with `Cache-Control: no-cache`):
 
 ```sh
-bunx serve .
+python3 scripts/serve.py
 ```
 
 Validate the HTML before opening a pull request:
