@@ -38,6 +38,7 @@ assets/main.css                                          → site-specific style
 assets/main.js                                            → hero bar menu and footer year
 vercel.json                                               → redirects from old addresses
 assets/img/                                               → site images (e.g. avatar/avatar-busto.webp for the home hero, og/fael-tech.png for sharing)
+scripts/serve.py, scripts/test_serve.py                    → hardened local preview server and its tests
 tools/og-image.html                                       → sharing image source; the command to generate the PNG is at the top of the file
 tools/check-*.{py,mjs}, cdp.mjs, *test*                   → accessibility checks run in CI (tokens contrast, hero nav target size, axe-core, focus) and their tests
 brand/                                                    → single source of truth for the brand (see section below)
